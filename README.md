@@ -7,6 +7,7 @@
 👥 Developed and maintained by **@nickname**.  
 Members:  
 -Anilson Mário 110917
+-André Sampaio 111610
 
 ---
 
