@@ -12,6 +12,10 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      - name: Debug event
+        env:
+          EVENT: ${{ toJson(github.event) }}
+        run: echo "$EVENT"
       - name: Notificar responsável pelo PR
         uses: actions/github-script@v7
         with:
