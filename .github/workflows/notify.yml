@@ -4,6 +4,10 @@ on:
   pull_request:
     types: [opened, reopen]
 
+permissions:
+  pull-requests: write
+  issues: write
+
 jobs:
   notify-collaborators:
     runs-on: ubuntu-latest
