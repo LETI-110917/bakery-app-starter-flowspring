@@ -4,7 +4,7 @@
 
 ---
 
-👥 Developed and maintained by **@nickname**.  
+👥 Developed and maintained by **@Grupo2**.  
 Members:  
 -Anilson Mário 110917
 -André Sampaio 111610
