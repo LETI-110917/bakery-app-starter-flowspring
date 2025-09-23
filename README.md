@@ -5,7 +5,7 @@ Instead, visit [start.vaadin.com](https://start.vaadin.com/) to configure and do
 
 ---
 
-👥 Developed and maintained by **@example-group**
+👥 Developed and maintained by **@Grupo2**
 
 ## Members
 
