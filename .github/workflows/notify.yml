@@ -4,6 +4,10 @@ on:
   pull_request:
     types: [opened]
 
+premissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   notify-admin:
     runs-on: ubuntu-latest
