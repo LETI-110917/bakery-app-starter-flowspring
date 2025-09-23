@@ -1,33 +1,34 @@
-name: Notificar Responsável pelo Pull Request
+name: Notify Collaborators After PR Creation
 
 on:
   pull_request:
-    types: [opened, reopened]
-
-permissions:
-  pull-requests: write
-  issues: write
-  
+    types: [opened, reopen]
 
 jobs:
-  notify-admin:
+  notify-collaborators:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar email para admin (Outlook)
-        uses: dawidd6/action-send-mail@v3
+      - name: Get Collaborators
+        id: collaborators
+        uses: actions/github-script@v6
         with:
-          server_address: smtp.office365.com
-          server_port: 587
-          secure: true
-          username: arlmo1@inscte-iul.pt
-          subject: "Novo Pull Request em ${{ github.repository }}"
-          to: "admin@exemplo.com"
-          from: "GitHub Actions <arlmo1@inscte-iul.pt>"
-          body: |
-            Olá Admin,
+          script: |
+            const collaborators = await github.rest.repos.listCollaborators({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            });
+            // Gather usernames to mention
+            const mentions = collaborators.data.map(user => `@${user.login}`).join(' ');
+            core.setOutput('mentions', mentions);
 
-            Um novo Pull Request foi aberto no repositório: ${{ github.repository }}.
-
-            Autor: ${{ github.actor }}
-            Título: ${{ github.event.pull_request.title }}
-            Link: ${{ github.event.pull_request.html_url }}
+      - name: Notify in PR Comments
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const mentions = '${{ steps.collaborators.outputs.mentions }}';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              body: `Hey collaborators! ${mentions} — a new PR has been created: #${context.payload.pull_request.number}`
+            });
