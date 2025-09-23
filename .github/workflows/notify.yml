@@ -11,16 +11,17 @@ jobs:
   notify-admin:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar email para admin
+      - name: Enviar email para admin (Outlook)
         uses: dawidd6/action-send-mail@v3
         with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
+          server_address: smtp.office365.com
+          server_port: 587
+          secure: true
+          username: pc2015@outlook.com
+          password: ${{ secrets.MAIL_PASSWORD }}  # senha do Outlook ou senha de app
           subject: "Novo Pull Request em ${{ github.repository }}"
           to: "admin@exemplo.com"
-          from: "GitHub Actions <no-reply@github.com>"
+          from: "GitHub Actions <pc2015@outlook.com>"
           body: |
             Olá Admin,
 
