@@ -1,1 +1,22 @@
+name: Notificar Responsável pelo Pull Request
 
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notificar responsável pelo PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prUser = context.payload.pull_request.user.login;
+            const prUrl = context.payload.pull_request.html_url;
+            const body = `Olá @${prUser}, obrigado por abrir este Pull Request! :bell:\n\nRevise as diretrizes de contribuição antes de prosseguir.\n\nVeja o PR: ${prUrl}`;
+            await github.issues.createComment({
+              ...context.repo,
+              issue_number: context.payload.pull_request.number,
+              body
+            });
