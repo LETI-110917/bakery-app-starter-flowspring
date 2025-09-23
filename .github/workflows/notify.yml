@@ -6,26 +6,25 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   notify-admin:
     runs-on: ubuntu-latest
     steps:
-      - name: Notificar admin por email
+      - name: Enviar email para admin
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
           server_port: 465
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "Novo Pull Request: ${{ github.event.pull_request.title }}"
+          subject: "Novo Pull Request em ${{ github.repository }}"
           to: "admin@exemplo.com"
           from: "GitHub Actions <no-reply@github.com>"
           body: |
             Olá Admin,
 
-            Um novo Pull Request foi aberto no repositório: ${{ github.repository }}
+            Um novo Pull Request foi aberto no repositório: ${{ github.repository }}.
 
             Autor: ${{ github.actor }}
             Título: ${{ github.event.pull_request.title }}
