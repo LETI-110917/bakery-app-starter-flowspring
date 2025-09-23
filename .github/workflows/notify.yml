@@ -17,8 +17,7 @@ jobs:
           server_address: smtp.office365.com
           server_port: 587
           secure: true
-          username: pc2015@outlook.com
-          password: ${{ secrets.MAIL_PASSWORD }}  # senha do Outlook ou senha de app
+          username: arlmo1@inscte-iul.pt
           subject: "Novo Pull Request em ${{ github.repository }}"
           to: "admin@exemplo.com"
           from: "GitHub Actions <pc2015@outlook.com>"
