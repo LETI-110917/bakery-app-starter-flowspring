@@ -1,36 +1,28 @@
-name: Notificar Responsável pelo Pull Request
+name: Notificar Admin em Pull Request
 
 on:
   pull_request:
-    types: [opened, reopened]
-
-permissions:
-  pull-requests: write
-  issues: write
+    types: [opened]
 
 jobs:
-  notify:
+  notify-admin:
     runs-on: ubuntu-latest
     steps:
-      - name: Debug event
-        env:
-          EVENT: ${{ toJson(github.event) }}
-        run: echo "$EVENT"
-      - name: Notificar responsável pelo PR
-        uses: actions/github-script@v7
+      - name: Enviar email para admin
+        uses: dawidd6/action-send-mail@v3
         with:
-          script: |
-            const prUser = context.payload.pull_request.user.login;
-            const prUrl = context.payload.pull_request.html_url;
-            const body = `
-              Olá @${prUser}, obrigado por abrir este Pull Request!
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "Novo Pull Request em ${{ github.repository }}"
+          to: "admin@exemplo.com"
+          from: "GitHub Actions <no-reply@github.com>"
+          body: |
+            Olá Admin,
 
-            > Antes de prosseguir, revise as diretrizes de contribuição.  
+            Um novo Pull Request foi aberto no repositório: ${{ github.repository }}.
 
-              [Ver Pull Request](${prUrl})
-            `;
-            await github.issues.createComment({
-              ...context.repo,
-              issue_number: context.payload.pull_request.number,
-              body
-            })
+            Autor: ${{ github.actor }}
+            Título: ${{ github.event.pull_request.title }}
+            Link: ${{ github.event.pull_request.html_url }}
