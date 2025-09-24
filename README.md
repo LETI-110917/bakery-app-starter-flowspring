@@ -5,6 +5,9 @@ Instead, visit [start.vaadin.com](https://start.vaadin.com/) to configure and do
 
 ---
 
+## Parte 3 - Teste Git CLI
+Este commit faz parte da prática dos comandos fundamentais do Git (add, commit, push, pull).
+
 👥 Developed and maintained by **@Grupo2**
 
 ## Members
