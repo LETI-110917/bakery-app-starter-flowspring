@@ -3,8 +3,9 @@
 This starter is not recommended for new Vaadin Flow applications.  
 Instead, visit [start.vaadin.com](https://start.vaadin.com/) to configure and download a Vaadin project that reflects the current best practices.
 
----
-Projeto de Engenharia de Software — versão B
+
+Projeto de Engenharia de Software — versão final (A+B)
+
 👥 Developed and maintained by **@Grupo2**
 
 ## Members
